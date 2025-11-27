@@ -1,0 +1,25 @@
+#spring.application.name=license service
+#
+#
+##Actuator config
+#management.endpoints.web.base-path=/
+#management.endpoints.enabled-by-default=false
+#management.endpoint.health.enabled=true
+#management.endpoint.health.show-details=always
+#management.health.db.enabled=false
+#management.health.diskspace.enabled=true
+
+
+
+spring:
+  config:
+    import: "configserver:http://localhost:8071"
+  application:
+    name: licensing-service
+  profiles:
+      active: dev
+  cloud:
+      config:
+        enabled: true
+        uri: http://localhost:8071
+
